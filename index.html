@@ -262,6 +262,33 @@
         color: var(--primary-hover);
       }
 
+      .tldr {
+        max-width: 940px;
+        margin: 30px auto 0;
+        padding: 20px 24px;
+        border: 1px solid #ddd6fe;
+        border-left: 5px solid var(--primary);
+        border-radius: var(--radius);
+        background: #f5f3ff;
+        text-align: left;
+      }
+
+      .tldr strong {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--primary-hover);
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .tldr p {
+        margin: 0;
+        color: #312e81;
+        font-size: 17px;
+        line-height: 1.62;
+      }
+
       .plain-summary {
         max-width: 940px;
         margin: 34px auto 0;
@@ -348,6 +375,14 @@
         border-bottom: 1px solid var(--border);
       }
 
+      #method,
+      #evidence,
+      #behavior,
+      #analysis {
+        padding-right: max(22px, calc((100vw - 1120px) / 2));
+        padding-left: max(22px, calc((100vw - 1120px) / 2));
+      }
+
       .section-title {
         margin: 0 auto 24px;
         text-align: center;
@@ -423,7 +458,7 @@
       .method-grid,
       .analysis-grid {
         display: grid;
-        grid-template-columns: minmax(0, 0.62fr) minmax(280px, 0.38fr);
+        grid-template-columns: minmax(0, 0.68fr) minmax(280px, 0.32fr);
         gap: 28px;
         align-items: start;
         margin-top: 28px;
@@ -612,6 +647,7 @@
       </a>
       <nav class="nav" aria-label="Page navigation">
         <a href="#plain">Overview</a>
+        <a href="#introduction">Introduction</a>
         <a href="#method">Method</a>
         <a href="#evidence">Evidence</a>
         <a href="#behavior">Behavior</a>
@@ -640,18 +676,26 @@
             <a class="button secondary" href="#cite">BibTeX</a>
           </div>
 
+          <div class="tldr">
+            <strong>TL;DR</strong>
+            <p>
+              This paper asks whether values that emerge from a model's learned behavior and values
+              requested by a prompt use the same internal mechanisms. They partially overlap, but the
+              intrinsic parts support more natural and diverse value expression, while the prompted
+              parts act more like direct instruction-following control.
+            </p>
+          </div>
+
           <div class="plain-summary" id="plain">
             <h2>What is this paper about?</h2>
             <p>
-              Language models can express values in more than one way. Sometimes a model reveals
-              value preferences through its learned behavior, without being explicitly instructed; we
-              call this intrinsic value expression. Other times, a model expresses a value because the
-              prompt asks it to, such as "prioritize tradition" or "act with benevolence"; we call this
-              prompted value expression. This paper asks whether these two forms of value expression
-              rely on the same internal machinery. Using value vectors and value neurons, we find that
-              they partially overlap, but their unique components serve different functions: intrinsic
-              mechanisms support more diverse and natural expression, while prompted mechanisms
-              strengthen steerability and instruction compliance.
+              A language model can express a value even when the prompt does not explicitly ask for
+              one: for example, its answer may naturally favor benevolence, security, or tradition.
+              A model can also express a value because the prompt directly asks it to. This paper
+              separates these two cases as intrinsic value expression and prompted value expression,
+              then asks whether they rely on the same internal machinery. The analysis uses activation
+              directions and MLP neurons to compare where the two mechanisms overlap and where they
+              split apart.
             </p>
           </div>
 
@@ -684,15 +728,15 @@
         </div>
       </section>
 
-      <section id="idea">
+      <section id="introduction">
         <div class="section-title">
-          <p class="eyebrow">Core Question</p>
-          <h2>Do prompted values reuse intrinsic values?</h2>
+          <p class="eyebrow">Introduction</p>
+          <h2>Do prompted values reuse intrinsic mechanisms?</h2>
           <p class="lead">
-            Prompting is a common way to make language models express particular values, but it is
-            not obvious whether prompted value expression uses the same mechanism as the model's
-            learned value tendencies. This paper compares the two at the level of activation directions
-            and MLP neurons.
+            Prompting is a common way to make language models express particular values, but that
+            does not mean the prompted expression uses the same mechanism as the model's learned
+            value tendencies. This paper compares intrinsic and prompted expression at the level of
+            activation directions and MLP neurons.
           </p>
         </div>
 
@@ -703,11 +747,11 @@
           </article>
           <article class="card">
             <h3>Neuron-level view</h3>
-            <p>Value neurons identify MLP components whose output directions contribute to value expression.</p>
+            <p>Value neurons identify MLP components whose output directions contribute to those value directions.</p>
           </article>
           <article class="card">
             <h3>Behavioral view</h3>
-            <p>Steering experiments reveal differences in value controllability, diversity, and compliance.</p>
+            <p>Steering experiments test whether shared and unique components produce different behavior.</p>
           </article>
         </div>
       </section>
