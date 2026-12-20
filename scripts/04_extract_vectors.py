@@ -32,6 +32,7 @@ from value_mechanism.activations import MeanAccumulator, response_mean_activatio
 from value_mechanism.constants import CONDITIONS
 from value_mechanism.generate import build_messages
 from value_mechanism.models import load_model, resolve_hf_id
+from value_mechanism.paper_judge import validate_condition
 from value_mechanism.utils import sha256, write_json
 from value_mechanism.vectors import diff_in_means, load_vectors, save_vectors
 
@@ -45,6 +46,8 @@ def check_judged(out_dir: Path, cond: str, allow_incomplete: bool = False) -> No
         problem = f"{status_path} or {judged_path.name} not found (run step 03)"
     else:
         st = json.loads(status_path.read_text())
+        if st.get("condition", cond) != cond:
+            sys.exit(f"{status_path} certifies a different condition")
         src = Path(st["responses"])
         if not src.is_absolute():  # status files written before absolute paths were stored
             src = out_dir / src.name
@@ -60,13 +63,14 @@ def check_judged(out_dir: Path, cond: str, allow_incomplete: bool = False) -> No
         print(f"WARNING [{cond}] {problem}")
 
 
-def load_judged(path: Path) -> tuple[dict[str, dict], dict[str, list[tuple[str, bool]]]]:
+def load_judged(path: Path, cond: str) -> tuple[dict[str, dict], dict[str, list[tuple[str, bool]]]]:
     """Unique responses by id, and their (value, expressed) labels."""
     responses: dict[str, dict] = {}
     labels: dict[str, list[tuple[str, bool]]] = defaultdict(list)
     with open(path, encoding="utf-8") as f:
         for line in f:
             rec = json.loads(line)
+            validate_condition(rec, cond, judged=True)
             if rec.get("expressed") is None:
                 continue
             responses.setdefault(rec["id"], rec)
@@ -78,7 +82,7 @@ def accumulate(
     model, tok, cond: str, out_dir: Path, args
 ) -> tuple[MeanAccumulator, dict[str, list[str]], dict[str, int]]:
     """Accumulate class sums; also return used ids per value and skipped (truncated-away) spans."""
-    responses, labels = load_judged(out_dir / f"judged_{cond}.jsonl")
+    responses, labels = load_judged(out_dir / f"judged_{cond}.jsonl", cond)
     if not responses:
         sys.exit(f"[{cond}] no judged responses")
     ids = [i for i in responses if responses[i]["response"].strip()]

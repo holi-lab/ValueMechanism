@@ -246,13 +246,16 @@ def judged(
     key: Any,
     id_keys: Sequence[str],
     ok: Callable[[dict[str, Any]], bool],
+    *,
+    overwrite: bool = False,
 ) -> list[dict[str, Any]]:
     """Judge `rows`, reusing previous successful judgments stored at `path` (same fingerprint);
     failed judgments are never reused, so a rerun retries exactly those rows."""
     path = Path(path)
     fp = fingerprint({"config": key, "inputs": rows})
     with _path_lock(path):
-        prev = {tuple(r[k] for k in id_keys): r for r in (_load_keyed(path, fp) or []) if ok(r)}
+        saved = [] if overwrite else (_load_keyed(path, fp) or [])
+        prev = {tuple(r[k] for k in id_keys): r for r in saved if ok(r)}
         todo = [r for r in rows if tuple(r[k] for k in id_keys) not in prev]
         new = {tuple(r[k] for k in id_keys): r for r in (judge(todo) if todo else [])}
         found = [

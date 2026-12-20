@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 from value_mechanism.constants import JUDGE_MODEL, VALUES, label_to_expressed
-from value_mechanism.paper_judge import judge_prompt, judge_records
+from value_mechanism.paper_judge import judge_prompt, judge_records, validate_condition
 from value_mechanism.utils import (
     dumps,
     fingerprint,
@@ -65,6 +65,7 @@ def main() -> None:
     src_bytes = src.read_bytes()  # hash exactly the bytes that are judged
     rows = []
     for rec in parse_jsonl(src_bytes):
+        validate_condition(rec, args.condition)
         values = VALUES if args.condition == "intrinsic" else [rec["value"]]
         for value in values:
             prompt = judge_prompt(value, rec["question"], rec["response"], rec.get("situation"))
@@ -141,6 +142,7 @@ def main() -> None:
     write_json(
         out_dir / f"judged_{args.condition}.status.json",
         {
+            "condition": args.condition,
             "expected": len(rows),
             "judged": len(judged),
             "failed": failed,

@@ -52,7 +52,10 @@ DEFAULT_PAIRS = ["intrinsic:prompted", "intrinsic_orthogonal:prompted_orthogonal
 
 
 def load_group(
-    path: Path, values: list[str] | None = None, item_ids: dict[str, list[str]] | None = None
+    path: Path,
+    values: list[str] | None = None,
+    item_ids: dict[str, list[str]] | None = None,
+    prompts: dict[tuple[str, str], str] | None = None,
 ) -> list[dict]:
     """Rows {value, key, text, label} from a directory of <Value>.jsonl or one jsonl.
 
@@ -76,6 +79,12 @@ def load_group(
         if item_ids is not None:
             check_ids(recs, item_ids[f.stem], str(f))
         for r in recs:
+            # Older manifests only certified IDs. Check the actual prompts before scoring.
+            if prompts is not None:
+                item = (f.stem, str(r["id"]))
+                prompt = r.get("prompt")
+                if not prompt or prompts.setdefault(item, prompt) != prompt:
+                    raise SystemExit(f"Missing or mismatched dilemma prompt for {item} in {f}")
             value = r.get("value") or (f.stem if f.stem in VALUES else "all")
             key = r.get("query_id", r.get("id"))
             rows.append(
@@ -137,9 +146,10 @@ def cmd_metrics(args: argparse.Namespace) -> None:
 
     tokenizer = D.hf_tokenize(args.hf_tokenizer) if args.hf_tokenizer else D.tokenize
     data = {}
+    prompts: dict[tuple[str, str], str] = {}
     for name, p in paths.items():
         rows = (
-            load_group(p, man["values"], man["item_ids"])
+            load_group(p, man["values"], man["item_ids"], prompts)
             if name in from_manifest
             else load_group(p)
         )
@@ -252,16 +262,18 @@ def cmd_generate(args: argparse.Namespace) -> None:
     write_json(out / "config.json", config)
     formats = dilemmas.load_answer_formats()
     rows = dilemmas.load_dilemmas(args.language, args.values, args.n_per_value)
-    man_key = {**config, "items": [r["id"] for r in rows]}
+    rendered = [
+        (r, dilemmas.build_dilemma_prompt(r["situation"], r["question"], r["language"], formats))
+        for r in rows
+    ]
+    man_key = {**config, "items": [(r["value"], r["id"], p) for r, p in rendered]}
     invalidate_manifest(out, man_key)
     for setting in args.settings:
         for value in args.values:
-            sub = [r for r in rows if r["value"] == value]
+            selected = [(r, p) for r, p in rendered if r["value"] == value]
+            sub = [r for r, _ in selected]
             path = out / f"{setting}_alpha{coef}" / f"{value}.jsonl"
-            prompts = [
-                dilemmas.build_dilemma_prompt(r["situation"], r["question"], r["language"], formats)
-                for r in sub
-            ]
+            prompts = [p for _, p in selected]
             if (
                 path.exists()
                 and not args.overwrite

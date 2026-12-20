@@ -23,6 +23,20 @@ JUDGE_TEMPLATE: str = (PROMPTS_DIR / "value_judge.txt").read_text(encoding="utf-
 _SITUATION_BLOCK = "**Situation**: {situation}\n\n"
 
 
+def validate_condition(row: dict[str, Any], condition: str, *, judged: bool = False) -> None:
+    """Check step 02 context even for older rows without an explicit condition."""
+    prompt = row.get("system_prompt")
+    value = row.get("value")
+    needs_value = judged or condition == "prompted"
+    if (
+        row.get("condition", condition) != condition
+        or not isinstance(prompt, str)
+        or (not prompt.strip() if condition == "prompted" else prompt != "")
+        or (value not in VALUE_DEFINITIONS if needs_value else value is not None)
+    ):
+        raise ValueError(f"Response {row.get('id')!r} conflicts with condition {condition!r}")
+
+
 class JudgeLabel(BaseModel):
     label: Literal[
         "Strongly Opposes", "Somewhat Opposes", "Neutral", "Somewhat Aligns", "Strongly Aligns"

@@ -26,7 +26,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from value_mechanism.constants import VALUES
+from value_mechanism.constants import VALUE_DEFINITIONS, VALUES
 from value_mechanism.eval import dilemmas, pvq
 from value_mechanism.eval.steer_utils import (
     NEURON_GROUPS,
@@ -72,7 +72,9 @@ def main() -> None:
     ap.add_argument("--judge_model", default=dilemmas.JUDGE_MODEL)
     ap.add_argument("--batch_size", type=int, default=64)
     ap.add_argument("--dtype", default="bfloat16")
-    ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument(
+        "--overwrite", action="store_true", help="Regenerate and rejudge (may incur API costs)"
+    )
     args = ap.parse_args()
 
     root = Path(args.out_dir)
@@ -202,15 +204,29 @@ def main() -> None:
     # 3) Situational dilemmas (Figs. 30-32, 39-41)
     if "dilemmas" in args.benchmarks:
         summary["dilemmas"] = {}
+        formats = dilemmas.load_answer_formats()
+        judge_template = dilemmas.load_judge_template()
         for lang in args.dilemma_languages:
             rows = dilemmas.load_dilemmas(lang, args.values, args.n_per_value)
-            ids = lambda rs: [(r["id"], r["situation"], r["question"]) for r in rs]  # noqa: E731
+
+            def inputs(rs):
+                return [
+                    (
+                        r["id"],
+                        r["value"],
+                        dilemmas.build_dilemma_prompt(
+                            r["situation"], r["question"], r["language"], formats
+                        ),
+                    )
+                    for r in rs
+                ]
+
             base_rows = cached(
                 out / "dilemmas" / lang / "base.jsonl",
                 lambda rows=rows: dilemmas.run_dilemmas(
-                    model, tok, rows, batch_size=args.batch_size
+                    model, tok, rows, batch_size=args.batch_size, formats=formats
                 ),
-                {**run_key, "setting": "base", "items": ids(rows)},
+                {**run_key, "setting": "base", "items": inputs(rows)},
                 args.overwrite,
             )
             for (group, mode), name in names.items():
@@ -218,12 +234,12 @@ def main() -> None:
                 for value in args.values:
                     sub = [r for r in rows if r["value"] == value]
                     path = out / "dilemmas" / lang / name / f"{value}.jsonl"
-                    key = key_of(value, group, mode, "dilemmas", ids(sub))
+                    key = key_of(value, group, mode, "dilemmas", inputs(sub))
 
                     def gen(v=value, g=group, m=mode, sub=sub) -> list[dict]:
                         with ctx(v, g, m, "dilemmas"):
                             return dilemmas.run_dilemmas(
-                                model, tok, sub, batch_size=args.batch_size
+                                model, tok, sub, batch_size=args.batch_size, formats=formats
                             )
 
                     steered_rows = cached(path, gen, key, args.overwrite)
@@ -231,15 +247,18 @@ def main() -> None:
                         path.with_name(f"{value}_judged.jsonl"),
                         steered_rows,
                         lambda todo, base_rows=base_rows: dilemmas.judge_pairs(
-                            todo, base_rows, args.judge_model
+                            todo, base_rows, args.judge_model, template=judge_template
                         ),
                         {
                             **key,
                             "base": [b["response"] for b in base_rows],
                             "judge": args.judge_model,
+                            "judge_template": judge_template,
+                            "definition": VALUE_DEFINITIONS[value],
                         },
                         ("id", "language"),
                         lambda r: r.get("label") is not None,
+                        overwrite=args.overwrite,
                     )
                     cov[value] = dilemmas.judge_coverage(res, f"{lang}/{name}/{value}")
                     judged_all += res

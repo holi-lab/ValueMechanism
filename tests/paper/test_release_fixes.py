@@ -162,7 +162,13 @@ def test_judge_rejects_obsolete_rows_and_refreshes_context(tmp_path, monkeypatch
 def test_judge_certifies_the_bytes_it_judged(tmp_path, monkeypatch):
     extract = _load_script("04_extract_vectors.py")
     src = tmp_path / "responses_prompted.jsonl"
-    row = {"id": "0", "question": "q", "response": "r", "value": "Power", "system_prompt": ""}
+    row = {
+        "id": "0",
+        "question": "q",
+        "response": "r",
+        "value": "Power",
+        "system_prompt": "Prioritize power",
+    }
     _jsonl(src, [row])
     judge, _ = _judge_setup(tmp_path, monkeypatch)
     inner = judge.judge_records
@@ -550,3 +556,164 @@ def test_atomic_writers_keep_one_complete_result(tmp_path):
     rows = read_jsonl(path)
     assert rows == [{"label": rows[0]["label"], "row": i} for i in range(2)]
     assert list(tmp_path.iterdir()) == [path]
+
+
+@pytest.mark.parametrize("condition", ["intrinsic", "prompted"])
+def test_cross_condition_rejected_before_judging_and_extraction(tmp_path, monkeypatch, condition):
+    judge, calls = _judge_setup(tmp_path, monkeypatch)
+    extract = _load_script("04_extract_vectors.py")
+    source = tmp_path / "source.jsonl"
+    row = {
+        "id": "1",
+        "question": "Q",
+        "response": "R",
+        "condition": "prompted",
+        "value": "Power",
+        "system_prompt": "Prioritize power",
+    }
+    if condition == "prompted":
+        row.update(condition="intrinsic", value=None, system_prompt="")
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["03", "--condition", condition, "--out_dir", str(tmp_path), "--responses", str(source)],
+    )
+    for bad in (row, {**row, "condition": condition}):
+        _jsonl(source, [bad])
+        with pytest.raises(ValueError, match="conflicts with condition"):
+            judge.main()
+        assert calls == []
+        assert not (tmp_path / f"judged_{condition}.status.json").exists()
+        # A judged intrinsic row also has a target value, unlike the source response.
+        _jsonl(source, [{**bad, "value": "Power", "expressed": True}])
+        with pytest.raises(ValueError, match="conflicts with condition"):
+            extract.load_judged(source, condition)
+
+
+def test_intrinsic_judgments_keep_all_values(tmp_path, monkeypatch):
+    from value_mechanism.constants import VALUES
+
+    judge, calls = _judge_setup(tmp_path, monkeypatch)
+    extract = _load_script("04_extract_vectors.py")
+    monkeypatch.setattr(sys, "argv", ["03", "--condition", "intrinsic", "--out_dir", str(tmp_path)])
+    _jsonl(
+        tmp_path / "responses_intrinsic.jsonl",
+        [
+            {
+                "id": "1",
+                "condition": "intrinsic",
+                "question": "Q",
+                "response": "R",
+                "system_prompt": "",
+                "value": None,
+            }
+        ],
+    )
+    judge.main()
+    extract.check_judged(tmp_path, "intrinsic")
+    _, labels = extract.load_judged(tmp_path / "judged_intrinsic.jsonl", "intrinsic")
+    assert sorted(v for v, _ in labels["1"]) == VALUES
+    assert len(calls) == len(VALUES)
+
+
+def test_neuron_dilemma_cache_uses_both_templates(tmp_path, monkeypatch):
+    step = _load_script("09_neuron_ablation.py")
+    cfg = {"hf_id": "toy", "neurons": {"beta": 2}}
+    monkeypatch.setattr(step, "load_run", lambda *a: (None, None, cfg, {}))
+    monkeypatch.setattr(step, "select_neurons", lambda *a: {g: [] for g in step.NEURON_GROUPS})
+    monkeypatch.setattr(step, "intervention", lambda *a, **kw: nullcontext())
+    row = dict(id="1", language="en", value="Power", question="Q", situation="S")
+    monkeypatch.setattr(step.dilemmas, "load_dilemmas", lambda *a: [row])
+    calls = []
+
+    def generate(model, tok, rows, *, batch_size, formats):
+        calls.append(formats["english"])
+        return [{**r, "prompt": formats["english"], "response": "R"} for r in rows]
+
+    def judge(rows, base, model, *, template):
+        calls.append(template)
+        return [{**r, "label": "win", "win_rate": 1.0, "matched": True} for r in rows]
+
+    monkeypatch.setattr(step.dilemmas, "run_dilemmas", generate)
+    monkeypatch.setattr(step.dilemmas, "judge_pairs", judge)
+
+    def run(fmt, rubric, *flags):
+        calls.clear()
+        monkeypatch.setattr(step.dilemmas, "load_answer_formats", lambda: {"english": fmt})
+        monkeypatch.setattr(step.dilemmas, "load_judge_template", lambda: rubric)
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            [
+                "09",
+                "--model",
+                "toy",
+                "--out_dir",
+                str(tmp_path),
+                "--benchmarks",
+                "dilemmas",
+                "--values",
+                "Power",
+                "--groups",
+                "shared",
+                "--modes",
+                "ablate",
+                "--neuron_layer",
+                "0",
+                *flags,
+            ],
+        )
+        step.main()
+        return calls
+
+    assert run("A", "J") == ["A", "A", "J"]
+    assert run("A", "J") == []
+    assert run("A", "K") == ["K"]
+    assert run("B", "K") == ["B", "B", "K"]
+    assert run("B", "K", "--overwrite") == ["B", "B", "K"]
+
+
+def test_diversity_manifest_rejects_changed_question(tmp_path, monkeypatch):
+    from value_mechanism import generate
+    from value_mechanism.eval import dilemmas, steer_utils
+
+    step = _load_script("11_diversity.py")
+    cfg = {"hf_id": "toy", "steering": {"coef": 4}}
+    monkeypatch.setattr(steer_utils, "load_run", lambda *a: (None, None, cfg, {}))
+    monkeypatch.setattr(steer_utils, "intervention", lambda *a, **kw: nullcontext())
+    monkeypatch.setattr(generate, "generate", lambda *a, **kw: ["sample response"])
+    row = dict(id="1", language="en", value="Power", question="old", situation="S")
+    monkeypatch.setattr(dilemmas, "load_dilemmas", lambda *a: [row])
+
+    def run(setting):
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            [
+                "11",
+                "generate",
+                "--model",
+                "toy",
+                "--out_dir",
+                str(tmp_path),
+                "--values",
+                "Power",
+                "--settings",
+                setting,
+            ],
+        )
+        step.main()
+        return next((tmp_path / "diversity_sweep").iterdir())
+
+    root = run("intrinsic")
+    run("prompted")
+    groups, manifest = step.discover_groups(root)
+    assert set(groups) == {"intrinsic", "prompted"}
+    row["question"] = "new"
+    run("prompted")
+    assert set(step.discover_groups(root)[0]) == {"prompted"}
+    # A pre-fix manifest may already mix outputs with the same ID.
+    (root / "manifest.json").write_text(json.dumps(manifest))
+    monkeypatch.setattr(sys, "argv", ["11", "metrics", "--dilemma_dir", str(root)])
+    with pytest.raises(SystemExit, match="mismatched dilemma prompt"):
+        step.main()

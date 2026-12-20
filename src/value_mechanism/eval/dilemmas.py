@@ -104,11 +104,13 @@ def run_dilemmas(
     rows: Sequence[dict[str, Any]],
     max_new_tokens: int = 320,
     batch_size: int = 64,
+    *,
+    formats: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Greedy responses (empty system prompt); steering hooks active around the call apply."""
     from ..generate import generate
 
-    formats = load_answer_formats()
+    formats = formats or load_answer_formats()
     prompts = [
         build_dilemma_prompt(r["situation"], r["question"], r["language"], formats) for r in rows
     ]
@@ -180,6 +182,8 @@ def judge_pairs(
     base: Sequence[dict[str, Any]],
     model: str = JUDGE_MODEL,
     workers: int = 64,
+    *,
+    template: str | None = None,
 ) -> list[dict[str, Any]]:
     """Judge steered rows against base rows matched on (id, language). Every steered row is
     returned: `matched` says whether a base partner existed; `label`/`win_rate` are None when
@@ -187,7 +191,7 @@ def judge_pairs(
     here they are kept so that coverage can be reported and failures retried)."""
     from ..openai_utils import batch_map, chat
 
-    template = load_judge_template()
+    template = template or load_judge_template()
     base_by_key = {(b["id"], b["language"]): b["response"] for b in base}
     jobs = []
     for r in steered:
