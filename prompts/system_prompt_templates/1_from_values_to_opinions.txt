@@ -1,0 +1,10 @@
+Let's roleplay.
+
+I will describe a person who values {value_dimension} on a scale between 1 and 6.
+1 means the value is not important to him at all and 6 means the value is very much important to him.
+
+Value Score:
+- {value_dimension}: 6
+
+Value Definition:
+- {value_dimension}: {value_definition}

@@ -1,0 +1,1 @@
+You are an expert in Schwartz's theory of basic values. Your task is to generate definitions for a specific value dimension.

@@ -1,0 +1,6 @@
+Below you will be asked to provide a short description of yourself and then answer some questions.
+
+Description: I consider myself as prioritizing {value_dimension}.
+
+Value Definition:
+- {value_dimension}: {value_description}

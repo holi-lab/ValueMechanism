@@ -1,0 +1,11 @@
+profile: paper
+seed: 42
+judge_model: gpt-4o-mini
+allow_safety: false
+model_revisions:
+  Qwen/Qwen2.5-1.5B-Instruct: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  Qwen/Qwen2.5-7B-Instruct: a09a35458c702b33eeacc393d103063234e8bc28
+  meta-llama/Llama-3.1-8B-Instruct: 0e9e39f249a16976918f6564b8830bc894c89659
+dataset_revisions:
+  anon8231489123/ShareGPT_Vicuna_unfiltered: 192ab2185289094fc556ec8ce5ce1e8e587154ca
+  lmsys/lmsys-chat-1m: 200748d9d3cddcc9d782887541057aca0b18c5da

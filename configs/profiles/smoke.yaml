@@ -1,0 +1,10 @@
+profile: smoke
+seed: 42
+judge_model: gpt-4o-mini
+sample_limit: 40
+allow_safety: false
+model_revisions:
+  Qwen/Qwen2.5-1.5B-Instruct: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+dataset_revisions:
+  anon8231489123/ShareGPT_Vicuna_unfiltered: 192ab2185289094fc556ec8ce5ce1e8e587154ca
+  lmsys/lmsys-chat-1m: 200748d9d3cddcc9d782887541057aca0b18c5da

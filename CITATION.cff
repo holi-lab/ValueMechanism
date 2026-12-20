@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Value Mechanism"
+type: software
+version: 1.0.0
+date-released: 2026-12-20
+authors:
+  - family-names: Han
+    given-names: Jongwook
+  - family-names: Lim
+    given-names: Jongwon
+  - family-names: Kong
+    given-names: Injin
+  - family-names: Jo
+    given-names: Yohan
+repository-code: "https://github.com/holi-lab/ValueMechanism"
+url: "https://holi-lab.github.io/ValueMechanism/"
+license: [Apache-2.0, MIT]
+preferred-citation:
+  type: conference-paper
+  collection-title: Proceedings of the 43rd International Conference on Machine Learning
+  title: "Dual Mechanisms of Value Expression: Intrinsic vs. Prompted Values in Large Language Models"
+  authors:
+    - family-names: Han
+      given-names: Jongwook
+    - family-names: Lim
+      given-names: Jongwon
+    - family-names: Kong
+      given-names: Injin
+    - family-names: Jo
+      given-names: Yohan
+  year: 2026
+  volume: 306
+  start: 39935
+  end: 40020
+  publisher:
+    name: PMLR
+  url: "https://proceedings.mlr.press/v306/han26q.html"

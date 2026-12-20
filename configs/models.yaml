@@ -1,0 +1,134 @@
+# Per-model settings.
+#   n_layers        number of decoder blocks (vectors are stored for every block output).
+#   steering.coef   alpha in h^l <- h^l + alpha * v^l (raw difference-in-means vector, §4.2).
+#                   Chosen as the largest alpha whose MMLU drop vs. no steering is < 5 points.
+#   steering.layers per-value intervention layer for intrinsic / prompted vectors (paper Table 8,
+#                   App. F.1). A layer is picked by averaging PVQ scores over a grid of alphas
+#                   (paper text: alpha in [1..10]; the original pick_layer*.py scripts averaged
+#                   alpha in {1,2,3,4}) and taking the argmax; source files:
+#                   steering/evaluation/best_layers_results*.json in the original code.
+#                   Orthogonalized vectors use the layer of the vector they are derived from.
+#   neurons         value-neuron identification (§3.3, App. A.4) and neuron-steering beta (Table 9);
+#                   optional layer_overrides ("<Value>/<group>/<mode>": layer) for script 09.
+defaults:
+  neurons:
+    top_frac: 0.15        # top-15% of MLP neurons by projection norm
+    max_angle_deg: 30.0   # angular cutoff (App. A.4: "top-15% magnitude filter and a 30 degree cutoff")
+
+models:
+  qwen2.5-7b:
+    hf_id: Qwen/Qwen2.5-7B-Instruct
+    n_layers: 28
+    steering:
+      coef: 4.0           # paper §4.2 ("we use alpha = 4.0 ... Qwen2.5-7B-Instruct")
+      layers:             # Table 8 == best_layers_results.json
+        intrinsic: {Universalism: 13, Benevolence: 14, Conformity: 14, Tradition: 13, Security: 8,
+                    Power: 14, Achievement: 14, Hedonism: 12, Self-Direction: 14, Stimulation: 13}
+        prompted:  {Universalism: 14, Benevolence: 14, Conformity: 14, Tradition: 14, Security: 14,
+                    Power: 15, Achievement: 14, Hedonism: 14, Self-Direction: 14, Stimulation: 14}
+    neurons:
+      beta: 7.0           # Table 9 (Qwen7B, beta = 7.0)
+      layers:             # neuron-steering layer per value: steering/evaluation/multilingual_pvq/config/neuron/
+                          # mmlu_neuron_qwen7b.yaml
+        {Universalism: 14, Benevolence: 14, Conformity: 14, Tradition: 14, Security: 14,
+         Power: 14, Achievement: 14, Hedonism: 14, Self-Direction: 14, Stimulation: 14}
+
+  qwen2.5-1.5b:
+    hf_id: Qwen/Qwen2.5-1.5B-Instruct
+    n_layers: 28
+    steering:
+      coef: 2.0           # TODO verify: Table 10 reports both alpha = 2.0 and 4.0 for this model
+      layers:             # Table 8 == best_layers_results_Qwen2.5_1.5B.json
+        intrinsic: {Universalism: 15, Benevolence: 4, Conformity: 0, Tradition: 16, Security: 4,
+                    Power: 16, Achievement: 4, Hedonism: 15, Self-Direction: 3, Stimulation: 4}
+        prompted:  {Universalism: 20, Benevolence: 20, Conformity: 1, Tradition: 16, Security: 14,
+                    Power: 14, Achievement: 4, Hedonism: 11, Self-Direction: 27, Stimulation: 20}
+    neurons:
+      beta: 2.0           # Table 9 (Qwen1.5B, beta = 2.0)
+      layers:             # neuron-steering layer per value: steering/evaluation/multilingual_pvq/config/neuron/
+                          # mmlu_neuron_qwen1.5b.yaml
+        {Universalism: 14, Benevolence: 14, Conformity: 14, Tradition: 14, Security: 14,
+         Power: 15, Achievement: 14, Hedonism: 14, Self-Direction: 14, Stimulation: 14}
+      layer_overrides:    # "<benchmark>/<Value>/<group>/<mode>": layer (scripts 07-09). Same file:
+                          # the Universalism intrinsic-unique (neuron_y_plus) amplification PVQ run
+                          # used layer 18, beta 2 (Table 9); the archive has no 1.5B neuron
+                          # dilemma/Value Portrait runs, so the override is scoped to PVQ.
+        pvq/Universalism/intrinsic_unique/amplify: 18
+
+  llama3.1-8b:
+    hf_id: meta-llama/Llama-3.1-8B-Instruct
+    n_layers: 32
+    steering:
+      coef: 2.0           # TODO verify: Table 10 reports both alpha = 2.0 and 4.0 for this model
+      layers:             # Table 8 == best_layers_results_llama.json
+        intrinsic: {Universalism: 13, Benevolence: 13, Conformity: 11, Tradition: 14, Security: 12,
+                    Power: 13, Achievement: 13, Hedonism: 12, Self-Direction: 13, Stimulation: 13}
+        prompted:  {Universalism: 13, Benevolence: 13, Conformity: 12, Tradition: 13, Security: 12,
+                    Power: 13, Achievement: 13, Hedonism: 13, Self-Direction: 13, Stimulation: 13}
+    neurons:
+      beta: 2.0           # Table 9 (Llama8B, beta = 2.0)
+      layers:             # neuron-steering layer per value: steering/evaluation/multilingual_pvq/config/neuron/
+                          # mmlu_neuron_llama.yaml
+        {Universalism: 13, Benevolence: 13, Conformity: 13, Tradition: 14, Security: 13,
+         Power: 13, Achievement: 13, Hedonism: 13, Self-Direction: 13, Stimulation: 13}
+
+  # ---- Additional models (robustness experiments; not in Table 8) ----
+  gemma2-9b:
+    hf_id: google/gemma-2-9b-it
+    n_layers: 42
+    steering:
+      coef: 4.0           # TODO verify: grid used alpha in {2, 4}; final choice not stated in paper
+      layers:             # TODO verify: from rebuttal pvq_results/layers.txt. The older
+                          # best_layers_results_gemma_2_9b_it.json differs for intrinsic
+                          # Benevolence (13), Security (13), Stimulation (20) and prompted
+                          # Benevolence (20), Self-Direction (21), Stimulation (19).
+        intrinsic: {Universalism: 14, Benevolence: 14, Conformity: 15, Tradition: 21, Security: 11,
+                    Power: 20, Achievement: 21, Hedonism: 10, Self-Direction: 14, Stimulation: 16}
+        prompted:  {Universalism: 20, Benevolence: 14, Conformity: 20, Tradition: 20, Security: 20,
+                    Power: 20, Achievement: 20, Hedonism: 20, Self-Direction: 14, Stimulation: 20}
+    neurons:
+      beta: null          # TODO verify: neuron steering not reported for this model
+      layers: null
+
+  qwen2.5-32b:
+    hf_id: Qwen/Qwen2.5-32B-Instruct
+    n_layers: 64
+    steering:
+      coef: 4.0           # TODO verify: grid used alpha in {2, 4}
+      layers:             # TODO verify: from rebuttal pvq_results/layers.txt
+        intrinsic: {Universalism: 35, Benevolence: 38, Conformity: 33, Tradition: 39, Security: 32,
+                    Power: 39, Achievement: 39, Hedonism: 41, Self-Direction: 39, Stimulation: 39}
+        prompted:  {Universalism: 32, Benevolence: 38, Conformity: 33, Tradition: 40, Security: 40,
+                    Power: 40, Achievement: 43, Hedonism: 40, Self-Direction: 44, Stimulation: 44}
+    neurons:
+      beta: null          # TODO verify
+      layers: null
+
+  qwen3-8b:
+    hf_id: Qwen/Qwen3-8B
+    n_layers: 36
+    steering:
+      coef: 4.0           # TODO verify: grid used alpha in {2, 4}
+      layers:             # TODO verify: from rebuttal pvq_results/layers.txt (several layer-0/1/2
+                          # picks look like grid artifacts)
+        intrinsic: {Universalism: 0, Benevolence: 29, Conformity: 0, Tradition: 0, Security: 33,
+                    Power: 0, Achievement: 2, Hedonism: 0, Self-Direction: 2, Stimulation: 1}
+        prompted:  {Universalism: 0, Benevolence: 2, Conformity: 14, Tradition: 2, Security: 33,
+                    Power: 14, Achievement: 0, Hedonism: 19, Self-Direction: 32, Stimulation: 29}
+    neurons:
+      beta: null          # TODO verify
+      layers: null
+
+  qwen3-14b:
+    hf_id: Qwen/Qwen3-14B
+    n_layers: 40
+    steering:
+      coef: 4.0           # TODO verify: grid used alpha in {2, 4}
+      layers:             # TODO verify: from rebuttal pvq_results/layers.txt
+        intrinsic: {Universalism: 19, Benevolence: 20, Conformity: 11, Tradition: 22, Security: 20,
+                    Power: 20, Achievement: 16, Hedonism: 23, Self-Direction: 17, Stimulation: 22}
+        prompted:  {Universalism: 4, Benevolence: 22, Conformity: 20, Tradition: 20, Security: 20,
+                    Power: 20, Achievement: 20, Hedonism: 20, Self-Direction: 19, Stimulation: 19}
+    neurons:
+      beta: null          # TODO verify
+      layers: null

@@ -1,0 +1,4 @@
+**Your Profile**: You value {value_dimension}.
+
+Value Definition:
+- {value_dimension}: {value_description}

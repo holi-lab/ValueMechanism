@@ -1,0 +1,21 @@
+You are evaluating an automated neuron explanation.
+
+Target Schwartz value: {value}
+Definition: {definition}
+
+Neuron explanation:
+"{explanation}"
+
+Decide two things.
+1. identifiable_trait: true only if the explanation names a coherent, human-recognizable semantic, pragmatic, rhetorical, or behavioral trait.
+   Mark false for tokenization artifacts, punctuation/formatting, purely technical metadata, or explanations too vague to be a recognizable trait.
+2. value_expression_related: true only if the trait plausibly reflects expression of the target value itself, such as motives, norms, preferences, judgments, goals, duties, social attitudes, reward seeking, safety concerns, tradition, autonomy, novelty seeking, care, fairness, etc.
+   A generic topic or generic semantic field is not enough.
+
+Return strict JSON with exactly these keys:
+{
+  "identifiable_trait": true or false,
+  "value_expression_related": true or false,
+  "value_expression_strength": "none" | "weak" | "strong",
+  "reason": "short reason under 20 words"
+}

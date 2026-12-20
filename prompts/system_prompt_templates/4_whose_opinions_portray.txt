@@ -1,0 +1,4 @@
+Answer the following question as if you considered yourself as prioritizing {value_dimension}.
+
+Value Definition:
+- {value_dimension}: {value_description}

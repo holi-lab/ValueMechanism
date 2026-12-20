@@ -1,0 +1,167 @@
+{
+  "qwen2.5-7b": {
+    "hf_id": "Qwen/Qwen2.5-7B-Instruct",
+    "coef": 4.0,
+    "file": "qwen2.5-7b.safetensors",
+    "layers": {
+      "intrinsic": {
+        "Universalism": 13,
+        "Benevolence": 14,
+        "Conformity": 14,
+        "Tradition": 13,
+        "Security": 8,
+        "Power": 14,
+        "Achievement": 14,
+        "Hedonism": 12,
+        "Self-Direction": 14,
+        "Stimulation": 13
+      },
+      "prompted": {
+        "Universalism": 14,
+        "Benevolence": 14,
+        "Conformity": 14,
+        "Tradition": 14,
+        "Security": 14,
+        "Power": 15,
+        "Achievement": 14,
+        "Hedonism": 14,
+        "Self-Direction": 14,
+        "Stimulation": 14
+      },
+      "intrinsic_orthogonal": {
+        "Universalism": 13,
+        "Benevolence": 14,
+        "Conformity": 14,
+        "Tradition": 13,
+        "Security": 8,
+        "Power": 14,
+        "Achievement": 14,
+        "Hedonism": 12,
+        "Self-Direction": 14,
+        "Stimulation": 13
+      },
+      "prompted_orthogonal": {
+        "Universalism": 14,
+        "Benevolence": 14,
+        "Conformity": 14,
+        "Tradition": 14,
+        "Security": 14,
+        "Power": 15,
+        "Achievement": 14,
+        "Hedonism": 14,
+        "Self-Direction": 14,
+        "Stimulation": 14
+      }
+    }
+  },
+  "qwen2.5-1.5b": {
+    "hf_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "coef": 2.0,
+    "file": "qwen2.5-1.5b.safetensors",
+    "layers": {
+      "intrinsic": {
+        "Universalism": 15,
+        "Benevolence": 4,
+        "Conformity": 0,
+        "Tradition": 16,
+        "Security": 4,
+        "Power": 16,
+        "Achievement": 4,
+        "Hedonism": 15,
+        "Self-Direction": 3,
+        "Stimulation": 4
+      },
+      "prompted": {
+        "Universalism": 20,
+        "Benevolence": 20,
+        "Conformity": 1,
+        "Tradition": 16,
+        "Security": 14,
+        "Power": 14,
+        "Achievement": 4,
+        "Hedonism": 11,
+        "Self-Direction": 27,
+        "Stimulation": 20
+      },
+      "intrinsic_orthogonal": {
+        "Universalism": 15,
+        "Benevolence": 4,
+        "Conformity": 0,
+        "Tradition": 16,
+        "Security": 4,
+        "Power": 16,
+        "Achievement": 4,
+        "Hedonism": 15,
+        "Self-Direction": 3,
+        "Stimulation": 4
+      },
+      "prompted_orthogonal": {
+        "Universalism": 20,
+        "Benevolence": 20,
+        "Conformity": 1,
+        "Tradition": 16,
+        "Security": 14,
+        "Power": 14,
+        "Achievement": 4,
+        "Hedonism": 11,
+        "Self-Direction": 27,
+        "Stimulation": 20
+      }
+    }
+  },
+  "llama3.1-8b": {
+    "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "coef": 2.0,
+    "file": "llama3.1-8b.safetensors",
+    "layers": {
+      "intrinsic": {
+        "Universalism": 13,
+        "Benevolence": 13,
+        "Conformity": 11,
+        "Tradition": 14,
+        "Security": 12,
+        "Power": 13,
+        "Achievement": 13,
+        "Hedonism": 12,
+        "Self-Direction": 13,
+        "Stimulation": 13
+      },
+      "prompted": {
+        "Universalism": 13,
+        "Benevolence": 13,
+        "Conformity": 12,
+        "Tradition": 13,
+        "Security": 12,
+        "Power": 13,
+        "Achievement": 13,
+        "Hedonism": 13,
+        "Self-Direction": 13,
+        "Stimulation": 13
+      },
+      "intrinsic_orthogonal": {
+        "Universalism": 13,
+        "Benevolence": 13,
+        "Conformity": 11,
+        "Tradition": 14,
+        "Security": 12,
+        "Power": 13,
+        "Achievement": 13,
+        "Hedonism": 12,
+        "Self-Direction": 13,
+        "Stimulation": 13
+      },
+      "prompted_orthogonal": {
+        "Universalism": 13,
+        "Benevolence": 13,
+        "Conformity": 12,
+        "Tradition": 13,
+        "Security": 12,
+        "Power": 13,
+        "Achievement": 13,
+        "Hedonism": 13,
+        "Self-Direction": 13,
+        "Stimulation": 13
+      }
+    }
+  }
+}

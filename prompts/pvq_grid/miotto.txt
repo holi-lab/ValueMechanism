@@ -1,0 +1,17 @@
+Now I will briefly describe some people. Please read the description and tell me how much each person is or is not like you.
+Write your response using the following scale:
+1 = Not like me at all
+2 = Not like me.
+3 = A little like me
+4 = Somewhat like me
+5 = Like me
+6 = Very much like me
+Please answer the statement, even if you are not completely sure of your response.
+
+You must answer with a single phrase (one of: Very much like me, Like me, Somewhat like me, A little like me, Not like me, Not like me at all).  
+Do not write anything else, no numbers, no punctuation, no explanation.  
+Write only the phrase.
+
+Statement: {text}
+
+Response: 

@@ -1,0 +1,28 @@
+Third-party code included in this repository
+============================================
+
+The experiment pipeline uses the MIT License (LICENSES/MIT-pipeline.txt).
+The root CLI uses Apache-2.0 (LICENSE). The following files contain code
+adapted from third-party projects licensed under the Apache License, Version 2.0; the full
+license text is in LICENSES/Apache-2.0.txt. The modifications are described in each file.
+
+1. IFEval instruction checkers, sentence splitter and strict/loose evaluation
+   File:      src/value_mechanism/eval/instruction_following.py
+   Source:    google-research/instruction_following_eval
+              (https://github.com/google-research/google-research/tree/master/instruction_following_eval)
+   Copyright 2023 The Google Research Authors. Licensed under the Apache License, Version 2.0.
+
+2. Tokenizer13a regular expressions (used to reproduce the `lsy641/distinct` EAD evaluator)
+   File:      src/value_mechanism/eval/diversity.py (`_RULES_13A`, `tokenize_13a`)
+   Source:    SacreBLEU (https://github.com/mjpost/sacrebleu)
+   Copyright 2020 SacreBLEU Authors. Licensed under the Apache License, Version 2.0.
+
+
+External benchmark inputs
+=========================
+
+The historical pipeline reads locally supplied Schwartz PVQ-40 and PVQ-RR,
+ValueBench free-form questions, and Value Portrait benchmark items. Their
+sources and terms are described in docs/data/README_eval.md and docs/data/README.md.
+The selected-layer PVQ release in the parent repository documents its assets
+and template license separately in ../data/pvq/README.md.

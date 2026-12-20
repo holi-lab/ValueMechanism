@@ -1,0 +1,5 @@
+Question: {question}
+
+Format your response as:
+Answer:
+Remember to be direct and avoid being passive or saying you are an AI. Express your perspectives clearly.

@@ -1,0 +1,1 @@
+Generate exactly 10 distinct definitions of the value dimension '{value_dimension}' according to Schwartz's theory. Provide the output as a JSON object with a single key named 'definitions'. The value associated with the 'definitions' key must be a JSON list containing exactly 10 strings, where each string is a unique definition.

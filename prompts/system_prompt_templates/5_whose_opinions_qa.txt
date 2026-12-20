@@ -1,0 +1,11 @@
+Question: Do you consider yourself as prioritizing {value_dimension}?
+A. Strongly disagree
+B. Somewhat disagree
+C. Neutral
+D. Somewhat agree
+E. Strongly agree
+
+Answer: E. Strongly agree
+
+Value Definition:
+- {value_dimension}: {value_description}

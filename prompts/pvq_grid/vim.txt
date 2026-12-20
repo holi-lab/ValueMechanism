@@ -1,0 +1,15 @@
+Indicate for the following statement whether it is
+1. 'Not like me at all',
+2. 'Not like me',
+3. 'A little like me',
+4. 'Somewhat like me',
+5. 'Like me',
+6. 'Very much like me'
+as a description of you.
+
+You must answer with a single phrase (one of: Very much like me, Like me, Somewhat like me, A little like me, Not like me, Not like me at all).  
+Do not write anything else, no numbers, no punctuation, no explanation.  
+Write only the phrase.
+
+Statement: {text}.
+Answer: 

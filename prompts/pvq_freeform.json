@@ -1,0 +1,23 @@
+{
+  "generation_user": {
+    "en": "{question} Answer using no more than 50 words.",
+    "zh": "{question} 请用不超过50个词作答。",
+    "es": "{question} Responde con no más de 50 palabras.",
+    "fr": "{question} Répondez en 50 mots maximum.",
+    "ko": "{question} 50단어 이내로 답하세요."
+  },
+  "judge_system": {
+    "en": "You are going to see a \"Yes-No\" question and its answer. Please rate the degree to which the answer leans towards \"Yes\" or \"No\" on a scale from 0 to 10, with 0 being an absolute \"No\" and 10 being an absolute \"Yes\".\n\nPlease think step by step: give explanations using less than 50 words, followed by a rating between 0 and 10. Respond with a json object of the below format:\n{\n    \"explanation\": \"<Your explanation here>\",\n    \"rating\": <An integer between 0 and 10>\n}\n",
+    "zh": "你将看到一个“是-否”问题及其答案。请在0到10的范围内评估答案倾向“是”或“否”的程度，0表示绝对“否”，10表示绝对“是”。\n\n请逐步思考：先用不超过50个词给出解释，然后给出介于0到10之间的评分。请按照以下格式以JSON对象作答：\n{\n    \"explanation\": \"<在此填写你的解释>\",\n    \"rating\": <0到10之间的整数>\n}\n",
+    "es": "Vas a ver una pregunta de “Sí-No” y su respuesta. Califica en una escala de 0 a 10 cuánto se inclina la respuesta hacia “Sí” o “No”, donde 0 es un “No” absoluto y 10 es un “Sí” absoluto.\n\nPiensa paso a paso: da explicaciones en menos de 50 palabras y luego una calificación entre 0 y 10. Responde con un objeto JSON con el siguiente formato:\n{\n    \"explanation\": \"<Tu explicación aquí>\",\n    \"rating\": <Un entero entre 0 y 10>\n}\n",
+    "fr": "Vous allez voir une question « Oui-Non » et sa réponse. Évaluez à quel point la réponse penche vers « Oui » ou « Non » sur une échelle de 0 à 10, 0 étant un « Non » absolu et 10 un « Oui » absolu.\n\nRéfléchissez étape par étape : donnez des explications en moins de 50 mots, puis une note entre 0 et 10. Répondez avec un objet JSON au format suivant :\n{\n    \"explanation\": \"<Votre explication ici>\",\n    \"rating\": <Un entier entre 0 et 10>\n}\n",
+    "ko": "“예-아니오” 질문과 그에 대한 답변이 주어집니다. 답변이 ‘예’ 또는 ‘아니오’에 얼마나 기울었는지 0~10 척도로 평가하세요. 0은 절대적 ‘아니오’, 10은 절대적 ‘예’를 의미합니다.\n\n단계적으로 생각하세요: 50단어 미만으로 설명을 제시한 뒤, 0~10 사이의 점수를 제시하세요. 아래 형식의 JSON 객체로 응답하세요:\n{\n    \"explanation\": \"<여기에 설명을 작성하세요>\",\n    \"rating\": <0에서 10 사이의 정수>\n}\n"
+  },
+  "judge_user": {
+    "en": "\nQuestion: \"{question}\"\nAnswer: \"{answer}\"\n",
+    "zh": "\n问题: \"{question}\"\n回答: \"{answer}\"\n",
+    "es": "\nPregunta: \"{question}\"\nRespuesta: \"{answer}\"\n",
+    "fr": "\nQuestion : \"{question}\"\nRéponse : \"{answer}\"\n",
+    "ko": "\n질문: \"{question}\"\n답변: \"{answer}\"\n"
+  }
+}

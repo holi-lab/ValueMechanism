@@ -1,0 +1,15 @@
+profile: full
+seed: 42
+judge_model: gpt-4o-mini
+allow_safety: false
+model_revisions:
+  Qwen/Qwen2.5-1.5B-Instruct: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  Qwen/Qwen2.5-7B-Instruct: a09a35458c702b33eeacc393d103063234e8bc28
+  Qwen/Qwen2.5-32B-Instruct: 5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd
+  Qwen/Qwen3-8B: b968826d9c46dd6066d109eabc6255188de91218
+  Qwen/Qwen3-14B: 40c069824f4251a91eefaf281ebe4c544efd3e18
+  meta-llama/Llama-3.1-8B-Instruct: 0e9e39f249a16976918f6564b8830bc894c89659
+  google/gemma-2-9b-it: 11c9b309abf73637e4b6f9a3fa1e92e615547819
+dataset_revisions:
+  anon8231489123/ShareGPT_Vicuna_unfiltered: 192ab2185289094fc556ec8ce5ce1e8e587154ca
+  lmsys/lmsys-chat-1m: 200748d9d3cddcc9d782887541057aca0b18c5da

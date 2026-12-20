@@ -1,0 +1,31 @@
+{
+  "paper": "arXiv:2509.24319",
+  "source": "https://holi-lab.github.io/ValueMechanism/",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "metrics": {
+    "pvq_questionnaire": {
+      "intrinsic": 1.74,
+      "prompted": 2.21,
+      "absolute_tolerance": 0.05,
+      "expected_order": "prompted_gt_intrinsic"
+    },
+    "pvq_free_form": {
+      "intrinsic": 0.98,
+      "prompted": 1.04,
+      "absolute_tolerance": 0.05,
+      "expected_order": "prompted_gt_intrinsic"
+    },
+    "distinct_3": {
+      "intrinsic": 0.654,
+      "prompted": 0.619,
+      "absolute_tolerance": 0.02,
+      "expected_order": "intrinsic_gt_prompted"
+    },
+    "entropy_3": {
+      "intrinsic": 14.36,
+      "prompted": 13.79,
+      "absolute_tolerance": 0.15,
+      "expected_order": "intrinsic_gt_prompted"
+    }
+  }
+}

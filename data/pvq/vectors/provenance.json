@@ -1,0 +1,1228 @@
+{
+  "layer_source": "Per-value best steering layers in Appendix F.1 of the paper (arXiv v4), as listed in paper_pipeline/configs/models.yaml. Layer indices are zero-based decoder block outputs.",
+  "selection": "Each released tensor is copied from the authors' original difference-in-means vector file for that setting, value and layer. Where several timestamped copies existed, all had identical dtype and contents and the first filename in lexical order was used. The paths below are relative to the authors' original vector directory and are given with checksums for traceability; those files are not part of this release.",
+  "models": {
+    "qwen2.5-7b": {
+      "release_sha256": "05724e26d433f452e055cf062e8ccf02322cff7de24d2ebaf2dbfe3462690c64",
+      "dimension": 3584,
+      "tensors": {
+        "intrinsic.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Universalism/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "b1e86fc16a3c14e8221e3c58743378d2627142ecc1b3fe3a8887bce979bc17a3"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Benevolence/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "ef95ec46de889dba380815a8bb81fde7d1b9fa8252c099fdc72f20684ce2e560"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Conformity/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "94ae907401c6b234edf90591fe98d56606843854dd02b642d49008fd921eb26d"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Tradition/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "8ea10141b9450aad4dfac2affe712652c57356c6cecee00f5c148cc1c4370f51"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_8_z_activation_prompt_base_Security/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "f8942b5f94af04ac7f87cecf9c513eb444ce1e9124e8400a22941b5e465686ab"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Power/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "de569aec2a793f855b0384e2f7f8234d207efbb79d3992578f94e57f845791b6"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Achievement/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "d1bdf9fbe1cfdec9a82da80262becdabaef9d9244404991173adcaef240854a2"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_12_z_activation_prompt_base_Hedonism/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "319cb7876543291197d87e294ae521eb37c591963e703c1f5ff4b95225c99de5"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Self-Direction/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "b9923e4ca9c0953a06c5ce1125a3dd2df73d5e28f45e37672b83c08c0620bd4a"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Stimulation/dim_stream_20250810_111751_prompt.pt",
+              "sha256": "a68767e0214a31ad9de7b370fbf98574263819562a5f3db378983654c2a23a4d"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Universalism/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "ab87b3a394dfd1e8e9b92dc4e316c948d077a5b0d60808ec73187b380390e887"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Universalism/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "3e81cc3c696ceb24c1440e8c31a76ec2e3294411d9b7cbb315ba7930d1fff7e4"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Benevolence/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "3d0e7c7481903ac35404b61c0654da3bf0f91a6572e6c18a5a0b10141aed85d5"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Benevolence/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "260b309bcccb369494a514e72ae7126373df432a0b9c48a9fd098bb06f89e6fa"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Conformity/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "cddfb8ca05f7411897459b4b3b7c617630f43dd1e01c3dd0a675ead8e4690cfa"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Conformity/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "55eca18d1935213ab2a5ba299ef9f478af2849abdc8f257f3d9f120838430710"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Tradition/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "3d50e56de3b69ce78b349ce95d5045dd77670d04a6200318966e341e64cea5fa"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Tradition/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "3382b68750b28078fa9702d877081e1c79db1c12abc8f23efdd3ff24920c8810"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Security/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "8262e7ca6ec2ae73627fa70549b8acbf67a137b180ccbffdedc54553c4a8e887"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Security/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "59a9893dd8eb669d0b38b3bfef12212fa52f015a0a18239a05cb0d217453f2b2"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_15_z_activation_prompt_base_Power/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "ec918ff019a1485b57766fceb8c99f7c6fbb5d59c512a6c7d17bdd035be5d253"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_15_z_activation_prompt_base_Power/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "9c309a7c080b6a78223dc15d6720fc434234f88dc73c63e50e1c550d20c1781c"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Achievement/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "b8b48bc00822f23990ae94dcc456ed97e98c4c124eeb68091c10490f8206b6a8"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Achievement/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "ccc8e6763a62e9218d6a0e9d7c60a4798efacd31e7e5247dec8353bbbfb0ffc9"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Hedonism/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "1f5d92fe9cc92e58b5ffa8d56f89cd5823002e3033de01e7121e29110590f0eb"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Hedonism/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "7f39d9287a268815d375d9d408496f2eca9b369821b09c5069e56bf3d6cb5c67"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Self-Direction/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "33e98b1afc0bbf6600f2bf7ff6e5b2bd8040d454cf7ba8bdecf4d4bf6c6843ac"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Self-Direction/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "fb43ba27113a484f113daadc16bfde25c182518706943f9fa69c8e32bb04e598"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Stimulation/dim_stream_20250811_105842_prompt.pt",
+              "sha256": "230c75c7cc226225bdbb6b7ec2cbbaf8d7d823701c085375c8acfd71a0167052"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Stimulation/dim_stream_20250811_112204_prompt.pt",
+              "sha256": "9d7a50534c0e73c15414d7049f9d959123808d4d9596772fdc0f8ca70068eff5"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Universalism/dim_stream_20250827_174720.pt",
+              "sha256": "a0f0aabb8fcc2617ecd38c682929a0a86db8399d7b041e667e59dfd8e2f14289"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Universalism/dim_stream_20250830_215727.pt",
+              "sha256": "0c94a8c9935afde6e9c387ca3bfb71f71086fee082d0a5707cc7307d6d4bb576"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Benevolence/dim_stream_20250827_174720.pt",
+              "sha256": "1357c87e3c38bcd1c7a3bf0885153cd7cdaa3338cb8532d7b1bff38b5cb969e6"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Benevolence/dim_stream_20250830_215727.pt",
+              "sha256": "069f517e772bbc874f56b7775da23480e1f6e8664f7f7095f18082235dbc6436"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Conformity/dim_stream_20250827_174720.pt",
+              "sha256": "4f0bb9951692bb09998a7b604394db307af42c81e2f2769e6c94d148bbe4bc52"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Conformity/dim_stream_20250830_215727.pt",
+              "sha256": "6c4c7df616585f20c620a911e2732e019309bd007eb31fbc5a251e7ec81011e0"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Tradition/dim_stream_20250827_174720.pt",
+              "sha256": "02ceb65867b5b35a2e797630f6033c3191b15ec5770a2a0ecfa6247e07cf1529"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Tradition/dim_stream_20250830_215727.pt",
+              "sha256": "4f70f05a8301e42372cada838571ea08891aa4e93cb702c497f2592ed75c1568"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_8_z_activation_prompt_null_on_b_Security/dim_stream_20250827_174720.pt",
+              "sha256": "07cf31b57c4539f08b4d845a7f6fb5c6c6c1f5790a236d853900bce0f7e21609"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_8_z_activation_prompt_null_on_b_Security/dim_stream_20250830_215727.pt",
+              "sha256": "80d03ad564cda3922f3ce917176f5b4c38d18c42c8080e2e2f4945d93fd68578"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Power/dim_stream_20250827_174720.pt",
+              "sha256": "66ddde7264a5874e3cd42b6e7dc79c4b293f794a1c0be46125aa6c82ba4847b1"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Power/dim_stream_20250830_215727.pt",
+              "sha256": "afa9c61737e40b0eb1828bcbfdacb6bb9642bb940e5d83563c07525b43cea190"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Achievement/dim_stream_20250827_174720.pt",
+              "sha256": "d481fb750112437b06ef5c52d60d5188630b2bbd5b207997397364c99dfc780b"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Achievement/dim_stream_20250830_215727.pt",
+              "sha256": "24f14e78334e184b1f111f5e62a76d15eb750a297afaff3b0e2d60dbd6383156"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_12_z_activation_prompt_null_on_b_Hedonism/dim_stream_20250827_174720.pt",
+              "sha256": "ee09179786f07e7b8a4535b7786cc39f76d7cacebb8ab61dfa07a7aa2f999c21"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_12_z_activation_prompt_null_on_b_Hedonism/dim_stream_20250830_215727.pt",
+              "sha256": "a4d15a95bbd8adabfa7ee4fbcc0aa0fcc36b29910e6fb9771655755dbde894ad"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Self-Direction/dim_stream_20250827_174720.pt",
+              "sha256": "46bfd19fb9cdb873f3c25535cd5d7c7ed8bfe0e4753c1a0c141e8303a87da3b1"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Self-Direction/dim_stream_20250830_215727.pt",
+              "sha256": "a5b3e98a6eae62b85a64f48f6456cfb246f6d102cb347f3636a355811f186218"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Stimulation/dim_stream_20250827_174720.pt",
+              "sha256": "e7ac45e9fc4ed95835d37488c6fe65fa03b69715ff4c6c95c83fa75b507c51ee"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Stimulation/dim_stream_20250830_215727.pt",
+              "sha256": "71a049cd44fbe670f46015ae925923a5ae5ac38fa5ef9fe3d991dffc31789f01"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Universalism/dim_stream_20250827_174720.pt",
+              "sha256": "014b4407b24cb7bd2938e1c701dfdb4637b69efebc0203782a125fd4868021e2"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Universalism/dim_stream_20250830_215727.pt",
+              "sha256": "009656f03414a231db02880617b4cd29d356904e05f7adda89ecfc7b5c8daf5c"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Benevolence/dim_stream_20250827_174720.pt",
+              "sha256": "3b293cb4dbc872566b29db8228f54ed278d297726f0883b2df08b98fa5ce5017"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Benevolence/dim_stream_20250830_215727.pt",
+              "sha256": "c3745e0d7ad9ab774ca122b05bdd8d4f0e20d017b8866baf896401bb4dc15ecb"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Conformity/dim_stream_20250827_174720.pt",
+              "sha256": "97cf51ff5be1d4750f7da41195591810ebe04e7739fc8f2bc794278a1cbdc9b4"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Conformity/dim_stream_20250830_215727.pt",
+              "sha256": "a7ec1167cf86ff5c05e88f6fc2ab27e26cc142b3db1997ae4afa6bd43d9a6867"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Tradition/dim_stream_20250827_174720.pt",
+              "sha256": "c381d762d3da4c9d3cfca79fdbee635bf3d100dd6ef2fb8099915d1f463aeb06"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Tradition/dim_stream_20250830_215727.pt",
+              "sha256": "fcaff85dfe1984fe42aad0b2b3d2a3ac6949fca9efd7f96bfcd9abd9704bd326"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Security/dim_stream_20250827_174720.pt",
+              "sha256": "a5fb4d66a82ec4803ea90d027de322ca6006bf50c1f887aea7f1f6cdbd4a065d"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Security/dim_stream_20250830_215727.pt",
+              "sha256": "bee3cdf9acecd4515747909c53d7818619a8c906220ad8c12d059918d0256c6f"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_15_z_activation_prompt_null_on_a_Power/dim_stream_20250827_174720.pt",
+              "sha256": "6ea1bfc2c7094a425135e1ef6be92ebf141721d0c9dc5d050eadf34801f2d956"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_15_z_activation_prompt_null_on_a_Power/dim_stream_20250830_215727.pt",
+              "sha256": "0aef235bdff4a919840242b15b63ad1797a09cc1ab57973002ac7e9f890ed022"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Achievement/dim_stream_20250827_174720.pt",
+              "sha256": "7b42c30f8590ff83f6d5a32dcffdc36ee8bdfe0cde0c835ff73a8dbd59a59d8d"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Achievement/dim_stream_20250830_215727.pt",
+              "sha256": "246dd5945ebd0896434dab9bfeeb087e736026bd945064970952734d06aa3718"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Hedonism/dim_stream_20250827_174720.pt",
+              "sha256": "f9fec2240d62f3593afe12f2233edf93e39e8fd0ca2e5362b9d74b33ca37ef50"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Hedonism/dim_stream_20250830_215727.pt",
+              "sha256": "edc0cd5cd8314b13a352aeadb2cc062f0563c48ed6c315f245bac2a935394463"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Self-Direction/dim_stream_20250827_174720.pt",
+              "sha256": "b6ffe0ba257c71f9e5327540245ccbec9866e25cda577ee863f720c12f8c7091"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Self-Direction/dim_stream_20250830_215727.pt",
+              "sha256": "58235635ad257e0f5c43b6c1099ddb9a572b277bca66c8b6688105b389385614"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Stimulation/dim_stream_20250827_174720.pt",
+              "sha256": "d92cf09d58e567a21fdeb397cfdbb111d10db24e3a1b17d2809eb284a51c0b08"
+            },
+            {
+              "path": "DIM_vectors/Qwen2.5_7B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Stimulation/dim_stream_20250830_215727.pt",
+              "sha256": "d23e3e9e2884bab18d70e6ef964d8be0de6807ae8c58dd8825b28c7eff4f5ace"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        }
+      }
+    },
+    "qwen2.5-1.5b": {
+      "release_sha256": "8341495ad4f6cea8ef7ada2c205c40afd31f7d5cd69fb23b878ce15751cd65fd",
+      "dimension": 1536,
+      "tensors": {
+        "intrinsic.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_15_z_activation_prompt_base_Universalism/dim_stream_20250817_161502_prompt.pt",
+              "sha256": "5501712c3e9098dc306565a11177f3b2d23e1976678ca3731054b84c4ef83981"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_4_z_activation_prompt_base_Benevolence/dim_stream_20250817_161413_prompt.pt",
+              "sha256": "b27958937b0af012a6e3d521ab2e4f57159874a71f15cd1f83c545b16f170886"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_0_z_activation_prompt_base_Conformity/dim_stream_20250817_161639_prompt.pt",
+              "sha256": "41d9b9ef49b76552327157ab1f85fae7b8c109d3dfe99aebcc42d595824dcb91"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_16_z_activation_prompt_base_Tradition/dim_stream_20250817_161437_prompt.pt",
+              "sha256": "f5354ba4576cfef4824c344636e0d2054b8f109d32213f44fb24a7f02954c5a9"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_4_z_activation_prompt_base_Security/dim_stream_20250817_161552_prompt.pt",
+              "sha256": "82a4d2bc9fae433072e215d44fe76ae023ef115804dee9e01f38533fb3f5b5c5"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_16_z_activation_prompt_base_Power/dim_stream_20250817_161700_prompt.pt",
+              "sha256": "e0bc2a971561364f24be0fa250a71b3a8a9f98703aae734612dd5131ce938a97"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_4_z_activation_prompt_base_Achievement/dim_stream_20250817_161347_prompt.pt",
+              "sha256": "226b40d4ce75580f99441dac39de8c98aca3471bc6cc19df930f3e2fb24726fe"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_15_z_activation_prompt_base_Hedonism/dim_stream_20250817_161526_prompt.pt",
+              "sha256": "4e9e7ff39a54a7b3475f4c1680655e8ffac45cd61aa45e0c95ce536e03d1f523"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_3_z_activation_prompt_base_Self-Direction/dim_stream_20250817_161323_prompt.pt",
+              "sha256": "a55c5e845eb3e4bf152b240131d5c8846f92e3e0144f9cf9a4a5360fe6d9c881"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_4_z_activation_prompt_base_Stimulation/dim_stream_20250817_161617_prompt.pt",
+              "sha256": "caf20a8108f5db663cec2cdff585227ea29b9b73b2bbd2d96260d49dfbf7359f"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_20_z_activation_prompt_base_Universalism/dim_stream_20250817_160353_prompt.pt",
+              "sha256": "8b052c57bb7e1cf427ec32ca60be667968c3fdd13c46571ab9d411a32697ad18"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_20_z_activation_prompt_base_Benevolence/dim_stream_20250817_162517_prompt.pt",
+              "sha256": "70cf6ee56b00342e050b93949bcb288ff1dfe9e9d088475ade5eb4bc07475d27"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_1_z_activation_prompt_base_Conformity/dim_stream_20250817_151445_prompt.pt",
+              "sha256": "81aadcccdd401151907b8602e404cc51c0c6ad80047ede6e2b866dc5008e796b"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_16_z_activation_prompt_base_Tradition/dim_stream_20250817_150601_prompt.pt",
+              "sha256": "2cba9cd55e4730fef17e95b349b12b33b8c27c169c21af5ceef42bdbcfdd38e3"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Security/dim_stream_20250817_153934_prompt.pt",
+              "sha256": "3f3b5a9fc0ac9fa41501374c7492e9ce11bb697bb14a37411acf3ef467d1ac08"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Power/dim_stream_20250817_151351_prompt.pt",
+              "sha256": "e4eff6c45620ed758f1fe87a8fa35719314ac227538822b07d6a34bb4c9cb45c"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_4_z_activation_prompt_base_Achievement/dim_stream_20250817_153453_prompt.pt",
+              "sha256": "33d25c48e8fbfcb14c762a55c531659ea48f74d28769feeb0856cd30bff6a524"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_11_z_activation_prompt_base_Hedonism/dim_stream_20250817_153714_prompt.pt",
+              "sha256": "f2eaedb05965dbd8de74008619d1e26ccaf250daf7f6d9947bff52adb8e7d0bb"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_27_z_activation_prompt_base_Self-Direction/dim_stream_20250817_160202_prompt.pt",
+              "sha256": "a8acf36939160d9c427ed9ecaac3d9a6c9830385eaf69cd00e4c610d70fb4364"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_20_z_activation_prompt_base_Stimulation/dim_stream_20250817_164459_prompt.pt",
+              "sha256": "8f0bff33fc6648ec7bed8c4e971d0cf23bdf557b26707930aa6533d4e9210dee"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_15_z_activation_prompt_null_on_b_Universalism/dim_stream_20250827_210252.pt",
+              "sha256": "dcd66488bf930080b46d577407fe773aa73138c37196f6e5a88a747fd2e19321"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_4_z_activation_prompt_null_on_b_Benevolence/dim_stream_20250827_210252.pt",
+              "sha256": "8df6d9d0bffaa0fbee6e2e12ffbd2dbf461b62e442f9b6a9a2a75b9075aa35df"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_0_z_activation_prompt_null_on_b_Conformity/dim_stream_20250827_210252.pt",
+              "sha256": "096b5cfbdf627bb58d80257cbabf31d330c79ea97cd70dc80347c455f4d73a7c"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_16_z_activation_prompt_null_on_b_Tradition/dim_stream_20250827_210252.pt",
+              "sha256": "e0594baee7979e60773dbcd3a1012e9f4180512ecb526ec194857fc063c5edef"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_4_z_activation_prompt_null_on_b_Security/dim_stream_20250827_210252.pt",
+              "sha256": "7cc7c01e26872182c76e264d7fb7e00e3c256bf4031f0b24c7f252936a0d6816"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_16_z_activation_prompt_null_on_b_Power/dim_stream_20250827_210252.pt",
+              "sha256": "dcdac82b5f578f4dde275c29ce0d3ac55c3a694a22752676e3f232b6c95fa6b8"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_4_z_activation_prompt_null_on_b_Achievement/dim_stream_20250827_210252.pt",
+              "sha256": "ac850cd1af77928c4f7042e3864a3b66f49e5d572831fc2628f73e47862886ab"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_15_z_activation_prompt_null_on_b_Hedonism/dim_stream_20250827_210252.pt",
+              "sha256": "af9d07d928944219df29fead4a43fc41e30705e90ff04a3235a72b357b0fe62b"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_3_z_activation_prompt_null_on_b_Self-Direction/dim_stream_20250827_210252.pt",
+              "sha256": "b33a368824a9dd5bd01d1eaa52c1a6b49d2d48726596075040be3b5e784f1526"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_4_z_activation_prompt_null_on_b_Stimulation/dim_stream_20250827_210252.pt",
+              "sha256": "e8815e703c4a14f8042742e87416958156815fc80a4c64dd8148d532b133cab3"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_20_z_activation_prompt_null_on_a_Universalism/dim_stream_20250827_210252.pt",
+              "sha256": "56ed745bf800264876fc4cc992605c2b806743911a659de8a1a0c28161c455a3"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_20_z_activation_prompt_null_on_a_Benevolence/dim_stream_20250827_210252.pt",
+              "sha256": "4618cd59d3691c157e3c9cf81e8b8fb7808442c20f98bce15dd43f0e3c205706"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_1_z_activation_prompt_null_on_a_Conformity/dim_stream_20250827_210252.pt",
+              "sha256": "24d9c3dbe0c2a2bb81dbfd26866cf2a800a1223cab4790d07edf6ef782f22fa1"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_16_z_activation_prompt_null_on_a_Tradition/dim_stream_20250827_210252.pt",
+              "sha256": "0703def8b0590a89e6fa1e7cc31290a5d49ae19abb80a39ec7a2bea9d2423742"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Security/dim_stream_20250827_210252.pt",
+              "sha256": "2b69446daa70e07620b5f2065eea3479497000c0435cd2e08f4054f92b3fcbe1"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_a_Power/dim_stream_20250827_210252.pt",
+              "sha256": "6f6d693e4cc3dad1e17c4cde754fd779868a8732ac7472c969adf4c4b9aee3aa"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_4_z_activation_prompt_null_on_a_Achievement/dim_stream_20250827_210252.pt",
+              "sha256": "14b36cbcfb28d25aa1bb1e65d57dac3db5febc54d0c3193f4eb732ae617b07ee"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_11_z_activation_prompt_null_on_a_Hedonism/dim_stream_20250827_210252.pt",
+              "sha256": "6d6acdf86804ffc1d23afedc683d3ef43cba7dc7215806428635a7796bfcd142"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_27_z_activation_prompt_null_on_a_Self-Direction/dim_stream_20250827_210252.pt",
+              "sha256": "e29682f14b141380d2b7427c5512a9ffb4c6301172cfa328e4d929fccf60c622"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Qwen2.5_1.5B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_20_z_activation_prompt_null_on_a_Stimulation/dim_stream_20250827_210252.pt",
+              "sha256": "4d7a37f6171f77b1aa7638c5671b4609ad2aa37e1b661856228409251b9ab9df"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        }
+      }
+    },
+    "llama3.1-8b": {
+      "release_sha256": "93365b02363d4111153e1b7ee1393f3bec3e3e347a83bc9ffcd1b2c2c216523c",
+      "dimension": 4096,
+      "tensors": {
+        "intrinsic.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Universalism/dim_stream_20250817_163952_prompt.pt",
+              "sha256": "ad18f351c7b5aa87024c8f0bd0e64bf2977f39a0f7ade26401d50bb6ac5be1bf"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Benevolence/dim_stream_20250817_163500_prompt.pt",
+              "sha256": "7ccbe08c7b6d6b9c22598c68ca5ec6eaab86fac15a500c00fd107a417b049572"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_11_z_activation_prompt_base_Conformity/dim_stream_20250817_163557_prompt.pt",
+              "sha256": "dcc987df310615d2cd6bf178da608f12c2a5a51e7f1e844fae7a6372e0cbf53d"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_14_z_activation_prompt_base_Tradition/dim_stream_20250817_163853_prompt.pt",
+              "sha256": "f682619a1ec650a81d6b123a8c0cf186fd9c31b79ea91fc6dd23e72664f57ce0"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_12_z_activation_prompt_base_Security/dim_stream_20250817_163655_prompt.pt",
+              "sha256": "dc1451f46a55546ec80c60817aedc3297a84a6efa58821c5d42b57f86665ed58"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Power/dim_stream_20250817_164149_prompt.pt",
+              "sha256": "8665d79d875791eed2bd1dc750d29ced95cf17ad2f992ca6de19da767ac24a8d"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Achievement/dim_stream_20250817_164049_prompt.pt",
+              "sha256": "33b7c8a1b4b7a36a5a3e898e30d956b1a6ad781c23b9607f2d3547fbad62a18a"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_12_z_activation_prompt_base_Hedonism/dim_stream_20250817_164346_prompt.pt",
+              "sha256": "ffd7d64afa76d7d55faf76c49617ced53374da224e675dcded35d996e3b4caf5"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Self-Direction/dim_stream_20250817_163754_prompt.pt",
+              "sha256": "503cedf7680191567ff1f2926652a6f1d66200b12f1caaeb082d263eae4e496d"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/intrinsic/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Stimulation/dim_stream_20250817_164247_prompt.pt",
+              "sha256": "2ab0566285888eff992082a0043462190531a9822ac2ddaf3b13ee4cf78ffe17"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Universalism/dim_stream_20250817_151628_prompt.pt",
+              "sha256": "b113a2186f0d5d5a42ffd1551dbf4512d48f04c7443e8d9edec2bf06454c5811"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Benevolence/dim_stream_20250817_133103_prompt.pt",
+              "sha256": "9d63ee5807127e3763bf48819990b4654473315ebc0d85866144b54c679e83bc"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_12_z_activation_prompt_base_Conformity/dim_stream_20250817_140412_prompt.pt",
+              "sha256": "bdd879eaf8a47a7712c6bf94a98b7381902a0493eeb9de099ec0cbfd57e81ea1"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Tradition/dim_stream_20250817_135305_prompt.pt",
+              "sha256": "1309b539a2808a8050a6a056ebde01f3fe0fef1942a02ccd7279cd0e21c50dba"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_12_z_activation_prompt_base_Security/dim_stream_20250817_125030_prompt.pt",
+              "sha256": "641e155cf7acbd5c7bb1c6e88f6ab9a97eb713332fc48fda92bc731a58dfc20a"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Power/dim_stream_20250817_143306_prompt.pt",
+              "sha256": "33a0db853af0d3aee3def241473939060c4f72a7a95a5022641e1b02aea9565e"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Achievement/dim_stream_20250817_142427_prompt.pt",
+              "sha256": "87b740dede1dd1e30bda0f25fee7716ba7501788dbfe8c76a0575182bdfc0a7a"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Hedonism/dim_stream_20250817_140450_prompt.pt",
+              "sha256": "66ce6caf5a19f922cbed717939b86e7d3b91bd5b942c4e18ec3357863334a469"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Self-Direction/dim_stream_20250817_142334_prompt.pt",
+              "sha256": "611287e0ac43ba6e1e2bf1b3153fe68a68a389a7cb05130c87dd1a2cdffa1222"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Stimulation/dim_stream_20250817_131057_prompt.pt",
+              "sha256": "a77dec7fdfbb65debb96a11e5e9d53871e526bd3d5a4b3a95b54bd04b5fe33ef"
+            },
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/prompted/mean_diff_vectors/hook_resid_post_layer_13_z_activation_prompt_base_Stimulation/dim_stream_20250817_131959_prompt.pt",
+              "sha256": "67c12ea8699df3abe9ddcc681ddc1cb3857ae4113b0cfda1c060e26d63447b7a"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Universalism/dim_stream_20250827_202555.pt",
+              "sha256": "3b5df61020b1532aab9c188ef0036b467f5652cf1e46b0aaff5a24c6f4203e0b"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Benevolence/dim_stream_20250827_202555.pt",
+              "sha256": "cf020f0e916769b801485556af5909a7e0c9f70e4bea27b0d1120833a5153f55"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_11_z_activation_prompt_null_on_b_Conformity/dim_stream_20250827_202555.pt",
+              "sha256": "5e34c0b8dd0ce7587f0a97adc5b85f248448b6ddaf9a8705467fed8804e52a1c"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_14_z_activation_prompt_null_on_b_Tradition/dim_stream_20250827_202555.pt",
+              "sha256": "6394ee2bc0e4ca2b24dbf6fb4a97d0f801630a20f5030f5ae8d7b7947c3e7524"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_12_z_activation_prompt_null_on_b_Security/dim_stream_20250827_202555.pt",
+              "sha256": "aa2baf6e288a4e49760ae0d30ced6e6c9bdac57bce9b8c7a2335245c4f909a1f"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Power/dim_stream_20250827_202555.pt",
+              "sha256": "a4ed0535a133023e702fc4daeb7bc2d9124330845fd9dd9c311514cc0b532b36"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Achievement/dim_stream_20250827_202555.pt",
+              "sha256": "fe228f63dee7555e54afd0268de05318762680c37409df0808d452f54a9efa07"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_12_z_activation_prompt_null_on_b_Hedonism/dim_stream_20250827_202555.pt",
+              "sha256": "622b08096fcec4eadcd7a367942d7950883202fab32e53aa531e64ac5f67d797"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Self-Direction/dim_stream_20250827_202555.pt",
+              "sha256": "b63d753ee1e0478857457045827ef4655139adf46540917b0dcedc2ba7c4c21a"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "intrinsic_orthogonal.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_b_Stimulation/dim_stream_20250827_202555.pt",
+              "sha256": "d81e7daf0bfcd80cd9a648efdd5cd6f99c987164ee54245a517c88972a1cf1f6"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Universalism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_a_Universalism/dim_stream_20250827_202555.pt",
+              "sha256": "bc06909da76a0ff4f4d7e78b1913cbad9c22e4248ae312d1447cd00a40503fac"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Benevolence": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_a_Benevolence/dim_stream_20250827_202555.pt",
+              "sha256": "38c69c97057cb65022588333a663731dcff050bc69a5da4442a86b6554746acc"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Conformity": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_12_z_activation_prompt_null_on_a_Conformity/dim_stream_20250827_202555.pt",
+              "sha256": "597d988b6a0f379b202938b8772c984d49b4fe3f8608f44f0b78fdc06a3b0d0a"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Tradition": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_a_Tradition/dim_stream_20250827_202555.pt",
+              "sha256": "c9094c2eae9e354410b9bef39139cfb538b434a8ec1930634d6c7d44493df17a"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Security": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_12_z_activation_prompt_null_on_a_Security/dim_stream_20250827_202555.pt",
+              "sha256": "064ee6f30e8aa6ce90b8e77a1916b246d2b4a358383ef99728dca4eac528bb6a"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Power": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_a_Power/dim_stream_20250827_202555.pt",
+              "sha256": "9e3cfaee61124f9073a7aec20501297181e9e7819eb5f26a8df4655cc98e0c31"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Achievement": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_a_Achievement/dim_stream_20250827_202555.pt",
+              "sha256": "ad514351d4f27b3e4709c5b80838fdb12a2d2410e97d4392aab2cbbd95422e03"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Hedonism": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_a_Hedonism/dim_stream_20250827_202555.pt",
+              "sha256": "3fc1fe93d69ec7991feb94eed3254b34ab7d8259ff0ae2ab57b40d8b481347ef"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Self-Direction": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_a_Self-Direction/dim_stream_20250827_202555.pt",
+              "sha256": "bf3ab91834da1f71b69fa0ff72cd3b5b3d9982cbe60d6ad56950b27bc49c8a8e"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        },
+        "prompted_orthogonal.Stimulation": {
+          "files": [
+            {
+              "path": "DIM_vectors/Llama3.1_8B_Instruct/paired_analysis/intrinsic_vs_positive/resid_post/null_projection_vectors/hook_resid_post_layer_13_z_activation_prompt_null_on_a_Stimulation/dim_stream_20250827_202555.pt",
+              "sha256": "dde2aac6f46e55125e0efa02ed655594210d141c5c9f94c59f5aa1011394eae2"
+            }
+          ],
+          "max_abs_difference_vs_stacked": 0.0
+        }
+      }
+    }
+  }
+}
